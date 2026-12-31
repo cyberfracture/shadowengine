@@ -1,71 +1,100 @@
+<div align="center">
+
 # SHADOWENGINE
 
-A **C++20 game engine** for desktop, mobile and the web, with built-in workflows for AI coding agents.
+**Build native games in C++20. Share a playable web build with a link.**
 
-**[Tool gallery](#shadow-studio)** · [Quickstart](#quickstart) · [Web hosting](#browser-play-and-multiplayer) · [Performance](#native-performance) · [AI agents](#building-with-ai-agents) · [Skills](#engine-skills) · [Shared code](#one-shared-implementation) · [Developer resources](#developer-resources)
+[Studio](#shadow-studio) · [Performance](#native-performance) · [Web hosting](#browser-play-and-multiplayer) · [AI agents](#building-with-ai-agents) · [Quickstart](#quickstart) · [Skills](#engine-skills)
 
-![Shadow Studio with the lighthouse gallery selected in the 3D viewport, the scene hierarchy on the left and object controls on the right.](marketing/screenshots/shadow-studio.png)
+![Three SHADOWFRAG fighters clash above the tiled roofs of Cloud Dojo as a shot explodes between them.](marketing/screenshots/shadowfrag.png)
 
-**[Shadow Studio](#shadow-studio)** · Edit a level, wire up its gameplay and cut a cinematic in one workspace. Your agent can run the same editor actions from a script.
+**SHADOWFRAG** · A staged fight above Cloud Dojo, rendered natively with Vulkan
 
-## Quickstart
+</div>
 
-The build tools, handbook and agent brief come with the private SHADOWENGINE checkout.
+| Native | Web | AI agents |
+| :---: | :---: | :---: |
+| Vulkan and Metal on desktop and mobile | Static hosting via FTPS or SFTP | Project skills and scripted editor actions |
 
-Create a game and test its simulation without a window or GPU. On Linux, check the prerequisites and run these commands from the engine root with an unused `build/first-light` directory.
+## Shadow Studio
 
-```sh
-export SHADOWENGINE_ROOT="$PWD"
-python3 -B tools/new_game.py --name "First Light" --slug first-light \
-    --dest build/first-light --analytic-ui
-cd build/first-light
-cmake --preset headless
-cmake --build --preset headless --parallel 4
-ctest --preset headless --no-tests=error
-```
+Edit a map, fit an outfit and cut a trailer in one native workspace. We built **Shadow Studio** and **Shadow Wiki** with **Nuski**. An agent can script the same edits you make by hand.
 
-When `sim` passes, the game has advanced its first tick. **Render your first frame** or connect an existing CMake game.
+| Shadow Studio | Shadow Map Editor |
+| :---: | :---: |
+| ![Cloud Dojo in the Studio viewport with tabs for a character, a material, an animation and an announcer cue.](marketing/screenshots/shadow-studio.png) | ![Shogun Castle in the World editor with its pagoda, courtyard and mountain backdrop.](marketing/screenshots/shadow-map-editor.png) |
+| Switch between the arena, its materials and its characters without closing the scene. | Fly through Shogun Castle, place objects and check sightlines across the courtyard. |
 
-![Shared C++20 game logic compiles into native desktop and mobile apps or a WebAssembly and WebGL 2 browser build.](marketing/infographics/01-native-builds.png)
+| Character | Animation |
+| :---: | :---: |
+| ![A SHADOWFRAG fighter wearing a turquoise dragon hood, scales and tail over a crimson suit in the Character editor.](marketing/screenshots/character.png) | ![A blue fighter in a red straw hat raises a fist during a victory cheer on the Animation timeline.](marketing/screenshots/animation.png) |
+| Fit the dragon hood and tail, change the suit colors and check the outfit in motion. | Scrub through a victory cheer and adjust the pose, gaze and hand position at each beat. |
 
-## Browser play and multiplayer
+| Shadow Voice Editor | Timeline |
+| :---: | :---: |
+| ![The Prepare announcer cue with the original and edited waveforms, trim points and gain controls.](marketing/screenshots/shadow-voice-editor.png) | ![The Oath shot in a SHADOWFRAG campaign edit with adjacent shots on the timeline.](marketing/screenshots/timeline.png) |
+| Trim the announcer’s “Prepare” cue and compare it with the original recording. | Arrange campaign shots and choose the exact frame for each cut. |
 
-[<img src="marketing/infographics/02-web-hosting.png" width="420" alt="Export the browser package, upload its files to a static host and share an HTTPS link.">](marketing/infographics/02-web-hosting.png)
-[<img src="marketing/infographics/05-native-server.png" width="420" alt="The native game client sends player input to a CPU-only server and receives confirmed game state.">](marketing/infographics/05-native-server.png)
+| Material Workshop | VFX |
+| :---: | :---: |
+| ![The stone paving texture above a row of SHADOWFRAG surface swatches in Material Workshop.](marketing/screenshots/material-workshop.png) | ![A blue and violet variation of the orbit effect with separate layers on the VFX timeline.](marketing/screenshots/vfx.png) |
+| Compare paving, gravel and sand before applying a surface to the arena. | Scrub through an effect and isolate the arcs, sparks and glow. |
 
-**Send a playable link** · Extract the tested web build and upload its contents via **FTPS or SFTP**. A standalone game runs in a WebGL 2 browser without an installer, database or server application.
+| Gameplay Graph | Interface Designer |
+| :---: | :---: |
+| ![An example scoring graph with live values flowing from a frag event to the score and HUD.](marketing/screenshots/gameplay-graph.png) | ![The HUD editor with the minimap selected over a first-person view of the arena.](marketing/screenshots/interface-designer.png) |
+| Step through a scoring example and watch one frag update the HUD. | Anchor the minimap over a first-person view and check it at different resolutions. |
 
-**Host a match without a GPU** · The client predicts movement and draws the world. The dedicated server confirms actions using the same rules you test locally. Online play and cloud saves need their own services.
+| Notices | Shadow Wiki |
+| :---: | :---: |
+| ![A draft Rooftop duel announcement in the Notices editor with the full article preview open.](marketing/screenshots/notices.png) | ![Shadow Wiki showing the Studio tools, their integration guides and related chapters.](marketing/screenshots/shadow-wiki.png) |
+| Preview a draft for a rooftop duel as a feed card or a full article. | Press F1 on a Studio control to open its guide in the searchable handbook. |
 
-**Handbook** · Build for WebGL 2 · Test the web package · Connect browser and desktop players
+Each project profile selects the tools and tasks for that game. Run `shadow-editor --project /path/to/game --guide` for its commands.
+
+[Compare captures in Profiler](#profiler) · [See all engine features](#what-the-engine-provides)
 
 ## Native performance
 
-[<img src="marketing/infographics/03-crowd-performance.png" width="420" alt="Crowd steering benchmark comparing brute force with parallel grid search.">](marketing/infographics/03-crowd-performance.png)
-[<img src="marketing/infographics/04-input-response.png" width="420" alt="Frame pacing comparison showing how waiting before sampling input shortens the delay to presentation.">](marketing/infographics/04-input-response.png)
+| Crowd steering | Input response |
+| :---: | :---: |
+| ![Brute force and parallel grid search making the same movement decisions for 10,000 characters.](marketing/infographics/03-crowd-performance.png) | ![Two ways to pace a frame at 60 fps, with input sampled before or after waiting.](marketing/infographics/04-input-response.png) |
+| **961.37 ms → 3.56 ms** | **48.79 ms → 33.91 ms** |
+| Parallel grid search steered **10,000 characters** with the same decisions as brute force. Medians of seven runs on the same CPU, excluding rendering. | Waiting before reading input cut the median time from input to presentation by **14.88 ms**. Both modes ran at **60 fps** in a light native Metal test. |
 
-**Steer 10,000 characters in 3.56 ms** · Parallel grid search produced the same movement decisions as brute force, which took 961.37 ms. These are medians of seven runs on the same CPU, excluding rendering.
+### Profiler
 
-**14.88 ms less input delay** · Waiting before reading input cut the median time from input sampling to frame presentation from 48.79 to 33.91 ms. Both modes displayed 60 fps in a light native Metal test.
+Check frame timing in Studio, then drag the divider across two captures to see what changed. Here the left side shows the empty arena and the right side shows the fight.
 
-**Handbook** · How the benchmarks work · Reproduce the measurements · Profile your own scene
+![Studio Profiler comparing an empty Cloud Dojo with the same view during combat using a split-screen divider.](marketing/screenshots/profiler.png)
+
+The handbook explains how to reproduce these measurements in **Maintenance** and how to profile your own scene in **Rendering**.
+
+## Browser play and multiplayer
+
+| Static web hosting | Dedicated multiplayer |
+| :---: | :---: |
+| ![Export the browser package, upload the files to a static host and share an HTTPS link.](marketing/infographics/02-web-hosting.png) | ![A native client sends inputs to a CPU-only game server and receives confirmed game state.](marketing/infographics/05-native-server.png) |
+| **Upload and play** | **Host matches without a GPU** |
+| Unpack the tested web build. Upload the files to your host with **FTPS or SFTP** and share the HTTPS link. A standalone game needs only a WebGL 2 browser. | Each client predicts movement and draws the world. The server checks actions against the same game rules you test locally. Online play and cloud saves need separate services. |
+
+Use the **shadowengine-web-deploy** [skill](#engine-skills) to check the browser package and publish it.
 
 ## Building with AI agents
 
-**Give your agent one text file** (`docs/SHADOWENGINE.txt`) and describe what the player should see and do. With project access, the agent can find existing code, test a change and show you a playable draft.
+**Give your agent the plain-text brief** (`docs/SHADOWENGINE.txt`) and describe the change from the player’s point of view. With project access, the agent can find existing systems, run the game and show you the result.
 
 > Add a pause menu that works with a controller. Reuse the existing controls, remember the volume after a restart and show me the result at phone and desktop sizes.
 
-[<img src="marketing/infographics/06-ai-context.png" width="420" alt="The skill selector finds the same pause-menu guides using 8,031 tokens instead of 10,883.">](marketing/infographics/06-ai-context.png)
-[<img src="marketing/infographics/07-shared-code.png" width="420" alt="Individual patches compared with one shared engine fix that teams can adopt.">](marketing/infographics/07-shared-code.png)
-
-**26% fewer instruction tokens** · Finding and reading the same three pause-menu guides took 8,031 tokens with the skill selector and 10,883 through the full index. Try the lookup from the engine root.
+| Find the right instructions | Share the improvement |
+| :---: | :---: |
+| ![Looking up three pause-menu guides with the skill selector versus browsing the full index.](marketing/infographics/06-ai-context.png) | ![A single upstream fix with tests and documentation replaces separate game patches.](marketing/infographics/07-shared-code.png) |
+| **26% fewer instruction tokens** | **[Fix it once](#one-shared-implementation)** |
+| Finding and reading the same three pause-menu guides used **8,031 tokens** with the selector and **10,883** through the full index. | Every game sends reusable improvements upstream with tests and documentation. The next agent can reuse the fix while each game keeps its own rules, art and tuning. |
 
 ```sh
 python -B tools/skills.py recommend --files src/ui/menu.cpp --intent "styled pause menu"
 ```
-
-**[Fix it once](#one-shared-implementation)** · Each reusable improvement goes upstream with a regression test and documentation. The next agent can reuse the fix while the game keeps its own rules, art and tuning.
 
 ## What the engine provides
 
@@ -84,55 +113,27 @@ Direct3D 12 is experimental. OpenXR is optional.
 
 Use `EffectRenderer` for 3D scenes and `Canvas2D` or the skinned UI APIs for interfaces. The legacy Raylib-style helpers are deprecated for consumers.
 
-## Shadow Studio
+## Quickstart
 
-Shadow Studio and Shadow Wiki are native desktop tools built with **Nuski**. Follow the same island scene from terrain painting to the final cut. Select any screenshot to open it at full size.
+The build tools, handbook and agent brief come with the private SHADOWENGINE checkout.
 
-### Map and voice editors
+Create a game and test its simulation without a window or GPU. On Linux, check the prerequisites and run these commands from the engine root with an unused `build/first-light` directory.
 
-**Shadow Map Editor** · Paint the shoreline and sculpt terrain in **World**. **Shadow Voice Editor** · Trim a radio call, match its level and compare the edit with the original in **Sound**.
+```sh
+export SHADOWENGINE_ROOT="$PWD"
+python3 -B tools/new_game.py --name "First Light" --slug first-light \
+    --dest build/first-light --analytic-ui
+cd build/first-light
+cmake --preset headless
+cmake --build --preset headless --parallel 4
+ctest --preset headless --no-tests=error
+```
 
-[<img src="marketing/screenshots/shadow-map-editor.png" width="420" alt="Shadow Map Editor in World with a terrain brush over the shoreline and the island viewed from above.">](marketing/screenshots/shadow-map-editor.png)
-[<img src="marketing/screenshots/shadow-voice-editor.png" width="420" alt="Shadow Voice Editor in Sound showing the original radio call, trim handles, gain and the edited waveform.">](marketing/screenshots/shadow-voice-editor.png)
+When `sim` passes, the game has advanced its first tick. Open the Start chapter in Shadow Wiki to render the first frame or connect an existing CMake game.
 
-### Shadow Wiki and Profiler
+![Shared C++20 game logic compiles into native desktop and mobile apps or a WebAssembly and WebGL 2 browser build.](marketing/infographics/01-native-builds.png)
 
-**Shadow Wiki** · Press F1 on a Studio control to open its guide. **Profiler** · Drag the divider across two captures to see exactly where a change affected the frame.
-
-[<img src="marketing/screenshots/shadow-wiki.png" width="420" alt="Shadow Wiki showing the Studio tool guide with search, chapter navigation and related reading.">](marketing/screenshots/shadow-wiki.png)
-[<img src="marketing/screenshots/profiler.png" width="420" alt="Profiler comparing blue and orange versions of a signal flare with a movable divider.">](marketing/screenshots/profiler.png)
-
-### Materials and effects
-
-**Material Workshop** · Compare tile patterns before assigning a surface. **VFX** · Scrub through a signal flare and isolate its sparks, glow or arcs.
-
-[<img src="marketing/screenshots/material-workshop.png" width="420" alt="Material Workshop previewing sea glass tiles above a palette of six surface textures.">](marketing/screenshots/material-workshop.png)
-[<img src="marketing/screenshots/vfx.png" width="420" alt="VFX editor showing a signal flare with sparks and blue arcs above a layered timeline.">](marketing/screenshots/vfx.png)
-
-### Characters and animation
-
-**Character** · Inspect the keeper’s outfit over the skeleton in a running pose. **Animation** · Set a hand target and scrub through the keeper’s wave.
-
-[<img src="marketing/screenshots/character.png" width="420" alt="Character editor with the skeleton overlaid on the keeper and outfit colors in the inspector.">](marketing/screenshots/character.png)
-[<img src="marketing/screenshots/animation.png" width="420" alt="Animation editor with a raised hand target and the middle pose selected on the timeline.">](marketing/screenshots/animation.png)
-
-### Gameplay and interface
-
-**Gameplay Graph** · Step through the beacon logic and watch the counter change. **Interface Designer** · Anchor the route display to the corner and check it at different screen sizes.
-
-[<img src="marketing/screenshots/gameplay-graph.png" width="420" alt="Gameplay Graph connecting a beacon pulse to a counter with live values at each node.">](marketing/screenshots/gameplay-graph.png)
-[<img src="marketing/screenshots/interface-designer.png" width="420" alt="Interface Designer positioning the route display over a lighthouse scene with HUD anchors visible.">](marketing/screenshots/interface-designer.png)
-
-### Cinematics and announcements
-
-**Timeline** · Trim the approach to the pier and rearrange the shots. **Notices** · Preview an event announcement as a menu card or a full article.
-
-[<img src="marketing/screenshots/timeline.png" width="420" alt="Timeline showing the pier at sunset with the Landfall shot selected in a four-shot sequence.">](marketing/screenshots/timeline.png)
-[<img src="marketing/screenshots/notices.png" width="420" alt="Notices showing a full Lantern Night announcement alongside the feed order and text fields.">](marketing/screenshots/notices.png)
-
-Open the sample project, automate an edit or review a draft with the guides in Shadow Wiki.
-
-Each project profile selects the available tools and tasks. Run `shadow-editor --project /path/to/game --guide` for its command reference. Both editor build targets are optional.
+[Engine features](#what-the-engine-provides) · [Shared code](#one-shared-implementation) · [Developer resources](#developer-resources)
 
 <a id="shared-workflows"></a>
 ## Engine skills
@@ -145,7 +146,7 @@ python -B tools/skills.py --project /path/to/game show shadowengine-contribute
 ```
 
 <details>
-<summary>Browse every engine skill and its reference guide</summary>
+<summary>Browse all engine skills</summary>
 
 <!-- BEGIN AUTO:skills -->
 
@@ -203,11 +204,6 @@ Maintain the skill list with `python -B tools/docs.py update`. The handbook chec
 
 ## Built with SHADOWENGINE
 
-**Handbook** · Project directories · Verify the engine checkout · Engine architecture
-
-<details>
-<summary>Engine origins, flagship and finished projects</summary>
-
 SHADOWENGINE grew out of **SHADOWFRAG**, a competitive arena shooter with a 128 Hz simulation. It is the **flagship game**, currently in development.
 
 Work on SHADOWFRAG's macOS renderer also gave rise to
@@ -215,33 +211,6 @@ HedgehogWSI, our standalone
 first-party SDK for low-latency presentation, frame pacing and raw mouse input.
 We bring improvements from SHADOWENGINE into HedgehogWSI and carry advances
 from HedgehogWSI back into the engine.
-
-### Finished projects
-
-| Projects | What they do |
-| --- | --- |
-| **Rosewater Bridge**, **Guandan** and **Preferans** | Contract bridge, partnership play and trick-taking against computer opponents |
-| **Durak Online** and **Mochi Solitaire** | Multiplayer Durak and solo Klondike on desktop and in browsers |
-| **Lantern Cribbage** and **Tidebound** | Six-card cribbage and a coastal voyage combining cribbage with backgammon |
-| **Snake Eyes Saloon** and **Moonwhisker Tarot** | Western card and dice games, and story-driven tarot readings |
-| **Shadow Mahjong** | Four mahjong variants at a 3D table |
-| **UKLADANKA / HYPERBRICK 9999** | A collection of arcade games in one cabinet |
-| **SHADOWSPACE** | A battleship defense game with a 2.5D view from the bridge |
-| **WorldCenter** | A desktop dashboard with interactive instruments, maps and 3D plots |
-
-### Other games and applications
-
-CLOUD9001 uses the atmosphere and terrain systems for jet flight. Mongol
-Survivors uses GPU crowds for large battles. GODMACHINE (Sector Defense)
-renders a planetary strategy game through holographic instruments. ShadowTerm
-uses the engine for a GPU-accelerated terminal.
-
-The project directory maps game
-and application names to their local folders, including KuzkiPlay in
-`devapps/nuskiplayer`. See how to check a build's engine path
-when switching between projects.
-
-</details>
 
 ## Developer resources
 
@@ -252,7 +221,7 @@ when switching between projects.
 
 | Goal | First step | How to check it |
 | --- | --- | --- |
-| Build a playable scene | Edit Lantern Point, then connect gameplay graphs and shots | Run the fixed-tick graph and replay the sequence |
+| Build a playable scene | Open a Studio project, then connect gameplay graphs and shots | Run the fixed-tick graph and replay the sequence |
 | Share a game between browser and desktop | Set up canvas input, ShadowGL and NetWeb | Exercise the loopback listener and check the browser package |
 | Scale a scene across devices | Select mobile shader layouts and a geometry budget | Follow a rendering regression and record qualification evidence |
 | Prepare a private release | Review content channels and network qualification | Follow the coordinated release procedure |
@@ -295,29 +264,4 @@ package adds rich formatting.
 
 </details>
 
-<details>
-<summary>Private releases, SDK updates and packaging</summary>
-
-### Qualifying a private revision
-
-SHADOWFRAG and Sector Defense are the two projects used for
-private release qualification.
-The promotion tool verifies both against one engine revision and updates
-their locks together. This pairing is independent of flagship status and
-whether a project is finished.
-
-### Refreshing HedgehogWSI
-
-Follow the first-party SDK update procedure.
-Keep the SDK independent and pinned.
-
-### Trusted CI and packaging
-
-Use approved private snapshots and
-preserve the dependency notices. SHADOWENGINE is
-proprietary and closed source. Keep sources, snapshots, artifacts and results
-private and local. Do not configure remotes or publish them.
-
-</details>
-
-**Proprietary and closed source** · [Back to the gallery](#shadow-studio) · [Back to top](#shadowengine)
+**Proprietary and closed source** · [Studio gallery](#shadow-studio) · [Back to top](#shadowengine)
