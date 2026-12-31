@@ -1,14 +1,12 @@
 <div align="center">
 
+![SHADOWFRAG’s staged rooftop fight at Cloud Dojo in Vulkan, a warship breaking apart in RiftFracture, a mounted archer in Legends of Kingdoms, a shrine duel in Kuzaki and orbital flight in Cosmic Interlopers.](marketing/screenshots/game-showcase.png)
+
 # SHADOWENGINE
 
 **Build native games in C++20. Share a playable web build with a link.**
 
 [Studio](#shadow-studio) · [Performance](#native-performance) · [Web hosting](#browser-play-and-multiplayer) · [AI agents](#building-with-ai-agents) · [Quickstart](#quickstart) · [Skills](#engine-skills)
-
-![Three SHADOWFRAG fighters clash above the tiled roofs of Cloud Dojo as a shot explodes between them.](marketing/screenshots/shadowfrag.png)
-
-**SHADOWFRAG** · A staged fight above Cloud Dojo, rendered natively with Vulkan
 
 </div>
 
