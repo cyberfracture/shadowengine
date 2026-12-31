@@ -4,15 +4,19 @@
 
 # SHADOWENGINE
 
-**Build native games in C++20. Share a playable web build with a link.**
+**Build high-performance multiplayer games for desktop, mobile and the web.**
 
-[Studio](#shadow-studio) · [Performance](#native-performance) · [Web hosting](#browser-play-and-multiplayer) · [AI agents](#building-with-ai-agents) · [Quickstart](#quickstart) · [Skills](#engine-skills)
+![One C++20 codebase builds native games for Windows, macOS, Linux, Android and iOS, plus a WebAssembly version for browsers.](marketing/infographics/build-targets.svg)
+
+Build native apps with **Vulkan or Metal**. Upload a **WebAssembly** build via FTPS or SFTP and share a playable link.
+
+| [Multiplayer](#browser-play-and-multiplayer) | [Native performance](#native-performance) |
+| :---: | :---: |
+| Desktop and browser players can **join the same match**. A **CPU-only server** checks hits and enforces the rules. | Steering **10,000 characters** took **3.56 ms** per update in a CPU benchmark (median, excluding rendering). |
+
+[Shadow Studio](#shadow-studio) · [Web hosting](#browser-play-and-multiplayer) · [AI agents](#building-with-ai-agents) · [Quickstart](#quickstart) · [Skills](#engine-skills)
 
 </div>
-
-| Native | Web | AI agents |
-| :---: | :---: | :---: |
-| Vulkan and Metal on desktop and mobile | Static hosting via FTPS or SFTP | Project skills and scripted editor actions |
 
 ## Shadow Studio
 

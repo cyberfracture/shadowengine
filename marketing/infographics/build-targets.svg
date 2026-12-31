@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="158" viewBox="0 0 900 158" role="img" aria-labelledby="title desc">
+  <title id="title">One C++20 codebase</title>
+  <desc id="desc">Compile shared game logic for Windows, macOS, Linux, Android and iOS natively, and for the web with WebAssembly.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#142842"/><stop offset=".48" stop-color="#0b1627"/><stop offset="1" stop-color="#191732"/>
+    </linearGradient>
+    <linearGradient id="rail">
+      <stop stop-color="#4ebaff"/><stop offset=".42" stop-color="#71e8eb"/><stop offset="1" stop-color="#ae96ff"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#74e5ff"/><stop offset="1" stop-color="#2785ff"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b49dff"/><stop offset="1" stop-color="#52d6ff"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="899" height="157" rx="16" fill="url(#panel)" stroke="#3a465e"/>
+  <g fill="none" stroke="url(#rail)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 51V39Q80 29 90 29H280M228 51V29M620 29H810Q820 29 820 39V51M672 29V51M376 51V47H524V51M450 47V42" opacity=".88"/>
+    <path d="M308 22l-8 7 8 7m18-14 8 7-8 7m-6-18-6 22" stroke-width="3"/>
+  </g>
+  <g fill="#f4f8ff" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">
+    <text x="476" y="37" font-size="26" textLength="256" lengthAdjust="spacingAndGlyphs">One C++20 codebase</text>
+    <g font-size="25">
+      <text x="80" y="140">Windows</text>
+      <text x="228" y="140">macOS</text>
+      <text x="376" y="140">Linux</text>
+      <text x="524" y="140">Android</text>
+      <text x="672" y="140">iOS</text>
+      <text x="820" y="140">Web</text>
+    </g>
+  </g>
+  <path fill="url(#blue)" d="M58 62h20v20H58zM82 62h20v20H82zM58 86h20v20H58zM82 86h20v20H82z"/>
+  <g transform="translate(204 60)">
+    <rect width="48" height="48" rx="10" fill="url(#blue)"/>
+    <path d="M25 0H38Q48 0 48 10V38Q48 48 38 48H25Q22 39 23 29H16Q17 12 25 0" fill="#e1f3ff"/>
+    <path d="M12 13v7m22-7v7M8 32Q23 43 40 32" fill="none" stroke="#102641" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(348 56)">
+    <path d="M15 20C15 6 20 1 28 1S41 8 41 20C42 26 54 34 51 44L44 51Q28 58 11 51L5 45Q2 40 15 20Z" fill="#090e18" stroke="#93a4bf" stroke-width="1.4"/>
+    <path d="M19 22Q28 17 37 22C38 28 46 33 43 44Q30 57 13 44C10 33 18 29 19 22" fill="#fff"/>
+    <ellipse cx="23" cy="15" rx="4" ry="6" fill="#fff"/><ellipse cx="33" cy="15" rx="4" ry="6" fill="#fff"/>
+    <circle cx="24" cy="16" r="2"/><circle cx="32" cy="16" r="2"/>
+    <path fill="#ffbf34" d="M19 21Q28 13 37 21L28 27ZM3 49L10 40Q15 38 23 51Q18 58 3 52ZM53 49L46 40Q41 38 33 51Q38 58 53 52Z"/>
+  </g>
+  <g transform="translate(524 84)">
+    <path d="M-29 13a29 26 0 0 1 58 0Z" fill="#60e88d"/>
+    <path d="M-14-7l-7-12m35 12 7-12" stroke="#60e88d" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="-13" cy="2" r="2.7" fill="#0c1728"/><circle cx="13" cy="2" r="2.7" fill="#0c1728"/>
+  </g>
+  <g transform="translate(655 58)">
+    <rect width="34" height="52" rx="8" fill="#eff6ff"/>
+    <rect x="2.8" y="2.8" width="28.4" height="46.4" rx="5.5" fill="url(#sky)"/>
+    <path d="M3 32Q16 16 31 24V43Q31 49 25 49H9Q3 49 3 43Z" fill="#314ea6"/>
+    <rect x="11" y="5" width="12" height="4" rx="2" fill="#111a2c"/>
+    <path d="M11 46h12" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(820 84)" fill="none" stroke="url(#sky)" stroke-width="3.4">
+    <circle r="23"/><ellipse rx="10" ry="23"/>
+    <path d="M-22-8H22M-22 8H22"/>
+  </g>
+</svg>
